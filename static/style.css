@@ -102,3 +102,35 @@ body[data-theme="light"] #recommendationPanel .history-note{color:#52657d}
   #recommendationPanel .check-name small{font-size:12px;line-height:1.6}
   #recommendationPanel .history-note{font-size:11px}
 }
+
+
+/* Passive vulnerability findings */
+.vulnerability-panel { margin-top: 14px; padding: 20px; }
+.vulnerability-summary {
+  margin: 12px 0 16px; padding: 11px 13px; border: 1px solid var(--line, #26364b);
+  border-radius: 8px; color: var(--text, #e8eef7); font: 600 12px/1.6 "IBM Plex Mono", monospace;
+  overflow-wrap: anywhere;
+}
+.vulnerability-findings { display: grid; gap: 10px; }
+.vulnerability-item {
+  padding: 14px; border: 1px solid var(--line, #26364b); border-radius: 9px;
+  background: rgba(120, 150, 180, .045);
+}
+.vulnerability-item-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.vulnerability-item-head b { font-size: 14px; line-height: 1.5; overflow-wrap:anywhere; }
+.vulnerability-item small { display:block; margin-top:5px; color:var(--muted, #91a0b4); font-size:11px; }
+.vulnerability-item p { margin:9px 0 0; color:var(--text, #dce6f2); font-size:12px; line-height:1.65; overflow-wrap:anywhere; }
+.vulnerability-severity { flex:none; padding:4px 8px; border-radius:20px; font:600 10px "IBM Plex Mono",monospace; text-transform:uppercase; }
+.vulnerability-severity.high { color:#ff8585; background:rgba(220,65,65,.13); }
+.vulnerability-severity.medium { color:#ffc36b; background:rgba(220,150,40,.13); }
+.vulnerability-severity.low { color:#83c9ff; background:rgba(60,150,220,.13); }
+.vulnerability-severity.info { color:#8ed9bd; background:rgba(60,170,130,.13); }
+body[data-theme="light"] .vulnerability-item { background:rgba(30,60,90,.025); }
+body[data-theme="light"] .vulnerability-summary { color:#243247; }
+body[data-theme="light"] .vulnerability-item p { color:#34445a; }
+@media (max-width:600px) {
+  .vulnerability-panel { padding:14px; }
+  .vulnerability-item { padding:11px; }
+  .vulnerability-item-head b { font-size:13px; }
+  .vulnerability-item p { font-size:12px; }
+}

@@ -125,6 +125,44 @@
       row.append(dot, label, state);
       ports.appendChild(row);
     });
+    // Show passive vulnerability/configuration findings returned by the backend.
+    const findingList = document.getElementById("vulnerabilityFindings");
+    const findingSummary = document.getElementById("vulnerabilitySummary");
+    findingList.replaceChildren();
+    const summary = result.vulnerability_summary || {};
+    findingSummary.textContent = "Findings: " + (summary.total ?? 0) +
+      "  |  High: " + (summary.high ?? 0) +
+      "  |  Medium: " + (summary.medium ?? 0) +
+      "  |  Low: " + (summary.low ?? 0) +
+      "  |  Info: " + (summary.info ?? 0);
+    const findings = Array.isArray(result.vulnerability_findings) ? result.vulnerability_findings : [];
+    if (!findings.length) {
+      const emptyFinding = document.createElement("p");
+      emptyFinding.className = "history-note";
+      emptyFinding.textContent = "No finding data was returned for this scan.";
+      findingList.appendChild(emptyFinding);
+    }
+    findings.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "vulnerability-item";
+      const head = document.createElement("div");
+      head.className = "vulnerability-item-head";
+      const title = document.createElement("b");
+      title.textContent = item.title || "Configuration finding";
+      const severity = document.createElement("span");
+      severity.className = "vulnerability-severity " + String(item.severity || "Info").toLowerCase();
+      severity.textContent = item.severity || "Info";
+      head.append(title, severity);
+      const category = document.createElement("small");
+      category.textContent = item.category || "General";
+      const evidence = document.createElement("p");
+      evidence.textContent = "Evidence: " + (item.evidence || "Not provided");
+      const fix = document.createElement("p");
+      fix.textContent = "Recommendation: " + (item.recommendation || "Review the configuration.");
+      card.append(head, category, evidence, fix);
+      findingList.appendChild(card);
+    });
+
     // Render remediation guidance derived from the checks actually performed.
     let recommendationPanel = document.getElementById("recommendationPanel");
     if (!recommendationPanel) {

@@ -299,6 +299,27 @@ def report(scan_id):
     ]))
     story.append(port_table)
 
+    findings = result.get("vulnerability_findings") or []
+    story.append(Paragraph("PASSIVE VULNERABILITY / CONFIGURATION FINDINGS", styles["Section"]))
+    finding_rows = [[para("FINDING", "CellBold"), para("SEVERITY", "CellBold"), para("EVIDENCE AND RECOMMENDATION", "CellBold")]]
+    for finding in findings:
+        detail = str(finding.get("evidence", "Evidence not available")) + " | " + str(finding.get("recommendation", "Review configuration"))
+        finding_rows.append([para(finding.get("title", "Configuration finding")), para(finding.get("severity", "Info")), para(detail)])
+    if len(finding_rows) == 1:
+        finding_rows.append([para("No finding data"), para("N/A"), para("No passive findings were recorded")])
+    finding_table = Table(finding_rows, colWidths=[55 * mm, 22 * mm, 97 * mm], repeatRows=1)
+    finding_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), navy),
+        ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#DCE5EB")),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, light]),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    story.append(finding_table)
+
     recommendations = []
     for key, present in headers.items():
         if not present:

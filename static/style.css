@@ -134,3 +134,72 @@ body[data-theme="light"] .vulnerability-item p { color:#34445a; }
   .vulnerability-item-head b { font-size:13px; }
   .vulnerability-item p { font-size:12px; }
 }
+
+
+/* History layout fix: prevent long URLs and dates from pushing the row off-screen. */
+.history-panel,
+.history-list {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.history-panel {
+  overflow: hidden;
+}
+.history-item {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(145px, auto) 65px 58px;
+  gap: 12px;
+}
+.history-item > * {
+  min-width: 0;
+}
+.history-target {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history-date {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.history-item a {
+  white-space: nowrap;
+}
+@media (max-width: 740px) {
+  .history-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .history-target {
+    grid-column: 1 / -1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+  .history-date {
+    grid-column: 1;
+    font-size: 8px;
+  }
+  .history-score {
+    grid-column: 2;
+    white-space: nowrap;
+  }
+  .history-item a {
+    grid-column: 3;
+    text-align: right;
+  }
+}
+@media (max-width: 360px) {
+  .history-item {
+    gap: 6px;
+  }
+  .history-date {
+    font-size: 7px;
+  }
+}
